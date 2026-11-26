@@ -121,8 +121,11 @@
                 <span id="sound-icon">🔊</span>
                 <span id="sound-label">SOUND ON</span>
             </button>
+            <button id="sources-btn-header" class="glass-panel px-3 py-2 rounded-lg text-xs font-bold text-cyan-300 hover:text-white hover:bg-slate-800 border border-cyan-500/30 transition cursor-pointer">
+                📊 データ出典・根拠
+            </button>
             <button id="help-btn" class="glass-panel px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-slate-800 transition cursor-pointer">
-                ❓ ルール・統計解説
+                ❓ ルール解説
             </button>
         </div>
     </header>
@@ -218,6 +221,15 @@
                             課長から部長へ昇進しようとすると、見えない「ガラスの天井」に弾き返されます。さらに家事・育児の無償労働（男性の約5.5倍）が重力となってボールを下に引っ張ります。
                         </p>
                     </div>
+
+                    <!-- 出典リンク確認ボタン（サイドパネル内） -->
+                    <div class="pt-2">
+                        <button id="sources-btn-panel" class="w-full py-2.5 px-3 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 hover:text-cyan-200 text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer shadow-sm">
+                            <span>📊</span>
+                            <span>パラメータの根拠・公的統計出典URLを見る</span>
+                            <span class="text-[10px] opacity-75">↗</span>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -291,15 +303,15 @@
                             <p id="result-trivia" class="text-xs text-slate-300 leading-relaxed">
                                 日本の管理的職業従事者に占める女性の割合は約14.6%（G7最下位）。個人の努力だけでは突破困難な「構造的な壁」が存在します。
                             </p>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-wrap justify-center gap-3">
-                        <button id="retry-btn" class="px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-lg transition cursor-pointer">
+                    <div class="flex flex-wrap justify-center gap-2.5">
+                        <button id="retry-btn" class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-lg transition cursor-pointer">
                             🔄 同じモードで再挑戦
                         </button>
-                        <button id="switch-mode-btn" class="px-5 py-3 rounded-xl font-bold text-xs sm:text-sm text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-600 transition cursor-pointer">
+                        <button id="switch-mode-btn" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-600 transition cursor-pointer">
                             ⚖️ 別のモードで格差を比較
+                        </button>
+                        <button id="sources-btn-result" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-cyan-300 bg-slate-900/90 hover:bg-slate-800 border border-cyan-500/40 transition cursor-pointer">
+                            📊 データ出典・根拠
                         </button>
                     </div>
                 </div>
@@ -338,6 +350,128 @@
                 </div>
             </div>
             <button id="close-help-bottom" class="mt-5 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold text-xs text-white cursor-pointer">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- 📊 データ出典・根拠モーダル -->
+    <div id="sources-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="glass-panel max-w-2xl w-full rounded-2xl p-5 sm:p-6 relative border border-cyan-500/30 shadow-2xl">
+            <button id="close-sources-btn" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold cursor-pointer">✕</button>
+            
+            <div class="flex items-center gap-2 mb-1">
+                <span class="text-xl">📊</span>
+                <h3 class="text-lg sm:text-xl font-black text-white">統計データ出典・パラメータ設定の根拠</h3>
+            </div>
+            <p class="text-xs text-slate-400 mb-4">
+                本ゲームの物理パラメータは、以下の公的機関・国際機関の統計レポートを元に設計しています。
+            </p>
+
+            <div class="space-y-3 text-xs sm:text-sm max-h-[62vh] overflow-y-auto pr-1.5">
+                
+                <!-- 1. ジェンダーギャップ指数 -->
+                <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+                    <h4 class="font-bold text-cyan-400 mb-1.5">1. 世界男女格差報告書（ジェンダーギャップ指数・全体難易度）</h4>
+                    <ul class="space-y-1.5 text-xs text-slate-300">
+                        <li>
+                            <span class="text-slate-400">・世界経済フォーラム（WEF） Global Gender Gap Report：</span><br>
+                            <a href="https://www.weforum.org/publications/series/global-gender-gap-report/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 underline break-all">
+                                https://www.weforum.org/publications/series/global-gender-gap-report/ ↗
+                            </a>
+                        </li>
+                        <li>
+                            <span class="text-slate-400">・内閣府男女共同参画局（日本の順位・概要解説）：</span><br>
+                            <a href="https://www.gender.go.jp/international/int_syogaikoku/int_shihyo/index.html" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 underline break-all">
+                                https://www.gender.go.jp/international/int_syogaikoku/int_shihyo/index.html ↗
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 2. 男女間の賃金格差 -->
+                <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+                    <h4 class="font-bold text-rose-400 mb-1.5">2. 男女間の賃金格差（ボールのサイズ・攻撃力パラメータの根拠）</h4>
+                    <ul class="space-y-1.5 text-xs text-slate-300">
+                        <li>
+                            <span class="text-slate-400">・厚生労働省 賃金構造基本統計調査：</span><br>
+                            <a href="https://www.mhlw.go.jp/toukei/list/chinginkouzou.html" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 underline break-all">
+                                https://www.mhlw.go.jp/toukei/list/chinginkouzou.html ↗
+                            </a>
+                        </li>
+                        <li>
+                            <span class="text-slate-400">・OECD Gender wage gap（国際比較データ）：</span><br>
+                            <a href="https://www.oecd.org/en/data/indicators/gender-wage-gap.html" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 underline break-all">
+                                https://www.oecd.org/en/data/indicators/gender-wage-gap.html ↗
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 3. 無償労働時間 -->
+                <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+                    <h4 class="font-bold text-purple-400 mb-1.5">3. 無償労働時間・家事育児の男女差（下向き重力バイアスの根拠）</h4>
+                    <ul class="space-y-1.5 text-xs text-slate-300">
+                        <li>
+                            <span class="text-slate-400">・総務省統計局 社会生活基本調査：</span><br>
+                            <a href="https://www.stat.go.jp/data/shakai/index.html" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 underline break-all">
+                                https://www.stat.go.jp/data/shakai/index.html ↗
+                            </a>
+                        </li>
+                        <li>
+                            <span class="text-slate-400">・OECD Time Use Database：</span><br>
+                            <a href="https://www.oecd.org/en/data/datasets/time-use-database.html" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 underline break-all">
+                                https://www.oecd.org/en/data/datasets/time-use-database.html ↗
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 4. 管理職比率・ガラスの天井 -->
+                <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+                    <h4 class="font-bold text-amber-400 mb-1.5">4. 管理職比率・ガラスの天井（透明バリア耐久値の根拠）</h4>
+                    <ul class="space-y-1.5 text-xs text-slate-300">
+                        <li>
+                            <span class="text-slate-400">・内閣府男女共同参画局 男女共同参画白書：</span><br>
+                            <a href="https://www.gender.go.jp/about_danjo/whitepaper/index.html" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 underline break-all">
+                                https://www.gender.go.jp/about_danjo/whitepaper/index.html ↗
+                            </a>
+                        </li>
+                        <li>
+                            <span class="text-slate-400">・帝国データバンク 女性登用に対する企業の意識調査：</span><br>
+                            <a href="https://www.tdb.co.jp/report/watching/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 underline break-all">
+                                https://www.tdb.co.jp/report/watching/ ↗
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 5. 出産・育児に伴うキャリア分断 -->
+                <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+                    <h4 class="font-bold text-emerald-400 mb-1.5">5. 出産・育児に伴うキャリア分断（中盤バンパーの根拠）</h4>
+                    <ul class="space-y-1.5 text-xs text-slate-300">
+                        <li>
+                            <span class="text-slate-400">・国立社会保障・人口問題研究所 出生動向基本調査：</span><br>
+                            <a href="https://www.ipss.go.jp/ps-doukou/j/doukou16/doukou16_gaiyo.asp" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 underline break-all">
+                                https://www.ipss.go.jp/ps-doukou/j/doukou16/doukou16_gaiyo.asp ↗
+                            </a>
+                        </li>
+                        <li>
+                            <span class="text-slate-400">・労働政策研究・研修機構（JILPT） データブック国際労働比較：</span><br>
+                            <a href="https://www.jil.go.jp/kokunai/statistics/databook/index.html" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 underline break-all">
+                                https://www.jil.go.jp/kokunai/statistics/databook/index.html ↗
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 免責・デフォルメ注記 -->
+                <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200/90 leading-relaxed">
+                    <strong>※注記：</strong> ゲーム内のボール質量・重力・バリア耐久値などの物理パラメータは、公的統計における相対的な格差比率や構造的障壁をベースにしつつ、プレイ体験として直感的に違いを比較できるよう一部デフォルメ（強調表現）を行っています。
+                </div>
+            </div>
+
+            <button id="close-sources-bottom" class="mt-4 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold text-xs text-white transition cursor-pointer">
                 閉じる
             </button>
         </div>
@@ -1431,6 +1565,39 @@
         document.getElementById('help-btn').addEventListener('click', () => helpModal.classList.remove('hidden'));
         document.getElementById('close-help-btn').addEventListener('click', () => helpModal.classList.add('hidden'));
         document.getElementById('close-help-bottom').addEventListener('click', () => helpModal.classList.add('hidden'));
+
+        // データ出典モーダル制御（プレイ中なら一時停止し、閉じたら再開する）
+        const sourcesModal = document.getElementById('sources-modal');
+        let wasPlayingBeforeSources = false;
+
+        function openSourcesModal() {
+            if (gameState === 'PLAYING') {
+                wasPlayingBeforeSources = true;
+                gameState = 'PAUSED';
+                if (animationFrameId) cancelAnimationFrame(animationFrameId);
+            } else {
+                wasPlayingBeforeSources = false;
+            }
+            sourcesModal.classList.remove('hidden');
+        }
+
+        function closeSourcesModal() {
+            sourcesModal.classList.add('hidden');
+            if (wasPlayingBeforeSources && gameState === 'PAUSED') {
+                gameState = 'PLAYING';
+                lastTime = performance.now();
+                gameLoop(lastTime);
+            }
+        }
+
+        document.getElementById('sources-btn-header').addEventListener('click', openSourcesModal);
+        document.getElementById('sources-btn-panel').addEventListener('click', openSourcesModal);
+        document.getElementById('sources-btn-result').addEventListener('click', openSourcesModal);
+        document.getElementById('close-sources-btn').addEventListener('click', closeSourcesModal);
+        document.getElementById('close-sources-bottom').addEventListener('click', closeSourcesModal);
+        sourcesModal.addEventListener('click', (e) => {
+            if (e.target === sourcesModal) closeSourcesModal();
+        });
 
         // --- 11. 初期起動 ---
         window.onload = () => {
